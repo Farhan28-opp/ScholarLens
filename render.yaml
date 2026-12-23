@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: scholarlens-ai
+    runtime: docker
+    plan: starter
+    healthCheckPath: /health
+    envVars:
+      - key: COOKIE_SECURE
+        value: '1'
+      - key: DATABASE_PATH
+        value: /app/data/scholarlens.sqlite3
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+    disk:
+      name: scholarlens-data
+      mountPath: /app/data
+      sizeGB: 1

@@ -1,0 +1,52 @@
+name: Application checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: pip install -r requirements.txt -r requirements-dev.txt
+      - run: python -m pytest -q tests/test_app.py
+      - run: node --check static/app.js
+      - run: python -m playwright install --with-deps chromium
+      - run: python tests/editorial_ui.py
+      - name: Browser smoke test
+        run: |
+          DATABASE_PATH="$RUNNER_TEMP/browser.db" PORT=8001 python app.py > "$RUNNER_TEMP/server.log" 2>&1 &
+          trap 'kill $! 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8001/health && break; sleep 1; done
+          BASE_URL=http://127.0.0.1:8001 python tests/browser_smoke.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: browser-diagnostics
+          path: |
+            /tmp/scholarlens-mobile.png
+            ${{ runner.temp }}/server.log
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests
+      - name: Build and test container
+        run: |
+          docker build -t scholarlens:test .
+          docker volume create scholarlens-test
+          docker run -d --name scholarlens-test -p 127.0.0.1:8001:8000 -e COOKIE_SECURE=0 -e ALLOW_INSECURE_NETWORK=1 -v scholarlens-test:/app/data scholarlens:test
+          trap 'docker logs scholarlens-test; docker rm -f scholarlens-test; docker volume rm scholarlens-test' EXIT
+          for i in $(seq 1 45); do curl -fsS http://127.0.0.1:8001/health && break; sleep 1; done
+          python tests/live_smoke.py --base-url http://127.0.0.1:8001
+          docker restart scholarlens-test
+          for i in $(seq 1 45); do curl -fsS http://127.0.0.1:8001/health && break; sleep 1; done
+          curl -fsS http://127.0.0.1:8001/health

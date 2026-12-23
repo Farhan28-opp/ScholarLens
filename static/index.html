@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f2eb">
+  <title>ScholarLens — Research workspace</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script defer src="/static/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main-content">Skip to content</a>
+  <header class="masthead">
+    <div class="top">
+      <a class="brand" href="/" aria-label="ScholarLens home">
+        <svg class="logo" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M20 10C15 6 8 6 4 8v23c6-2 11-1 16 2 5-3 10-4 16-2V8c-4-2-11-2-16 2Z" stroke="currentColor" stroke-width="1.6"/><path d="M20 10v23M9 14l7 1M9 19l7 1M24 15l7-1M24 20l7-1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <span>ScholarLens<small>THE RESEARCH DESK</small></span>
+      </a>
+      <div class="topright">
+        <span id="engine" class="engine">Extractive engine</span>
+        <span id="identity"></span>
+        <button id="logout" class="quiet" hidden>Sign out</button>
+      </div>
+    </div>
+  </header>
+  <main id="welcome" class="welcome">
+    <div class="pitch" id="main-content" tabindex="-1">
+      <p class="eyebrow">A WORKSPACE FOR THE CURIOUS</p>
+      <h1>Good research<br>starts with <em>better<br class="desktop-break"> questions.</em></h1>
+      <p class="lede">Read across papers, trace findings to their sources and build a clearer picture of what remains unknown.</p>
+      <div class="features">
+        <article><span class="feature-number">01</span><div><h3>Read with purpose</h3><p>Find objectives, methods and results.</p></div></article>
+        <article><span class="feature-number">02</span><div><h3>Compare the evidence</h3><p>Understand where studies agree or differ.</p></div></article>
+        <article><span class="feature-number">03</span><div><h3>Follow the source</h3><p>Check findings against the original page.</p></div></article>
+      </div>
+    </div>
+    <div class="auth-column">
+      <section class="auth panel" aria-labelledby="authTitle">
+        <span class="eyebrow">YOUR PRIVATE LIBRARY</span>
+        <h2 id="authTitle">Welcome back</h2>
+        <p id="authSub">Sign in to your research library.</p>
+        <form id="authForm">
+          <label for="email">Email address</label><input id="email" type="email" autocomplete="email" required maxlength="254" placeholder="you@university.edu">
+          <label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required minlength="8" maxlength="128" placeholder="At least 8 characters">
+          <button class="primary" id="authButton">Sign in</button>
+        </form>
+        <button class="link" id="switchAuth">New here? Create an account</button>
+        <p class="auth-note">Your documents stay in your private account. External AI is optional and requires your consent.</p>
+      </section>
+      <p class="margin-note"><span>FIELD NOTE 01</span> Always return to the original evidence.</p>
+    </div>
+  </main>
+  <main id="workspace" class="workspace" hidden>
+    <div class="navigation">
+      <nav id="nav" aria-label="Research workspace">
+        <button data-view="library" class="active" aria-current="page">Library</button>
+        <button data-view="summary">Paper analysis</button>
+        <button data-view="compare">Compare</button>
+        <button data-view="ask">Ask papers</button>
+        <button data-view="history">Notebook</button>
+        <button data-view="settings">Account</button>
+      </nav>
+    </div>
+    <div class="content" id="workspace-content" tabindex="-1">
+      <div id="status" role="status" aria-live="polite"></div>
+      <div class="pagehead">
+        <div><span class="eyebrow" id="sectionLabel">WORKSPACE / LIBRARY</span><h1 id="pageTitle">Your paper library</h1><p id="pageSubtitle">Upload, organise and investigate your research papers.</p></div>
+        <div class="mode"><label for="mode">Analysis method</label><select id="mode"><option value="extractive">Extractive · offline</option><option value="ai">Gemini · AI synthesis</option></select><label class="check" id="consentWrap" hidden><input type="checkbox" id="consent"> Send selected excerpts to Gemini</label></div>
+      </div>
+      <section id="library" class="view library-layout">
+        <div class="library-main">
+          <div class="collection-head"><div><h2>Collection</h2><p class="small muted" id="selectionInfo" aria-live="polite">0 papers selected</p></div><button id="selectAll" class="quiet">Select all</button></div>
+          <div class="list-heading"><span>DOCUMENT / READABILITY</span><span>ACTIONS</span></div>
+          <div id="paperList" class="paperList"></div>
+          <p class="library-note">Selected papers are used in Compare and Ask papers. Deleting a document also removes saved research history.</p>
+        </div>
+        <aside class="library-aside" aria-label="Library tools">
+          <form id="uploadForm" class="panel upload">
+            <span class="eyebrow">ADD TO COLLECTION</span>
+            <h2>Import papers</h2>
+            <p>Choose one or more research PDFs.</p>
+            <label class="file-label" for="files">PDF documents</label>
+            <input type="file" id="files" accept="application/pdf,.pdf" multiple required>
+            <p id="fileInfo" class="small">8 MB each · 80 pages each · 20 MB total</p>
+            <button class="primary">Add papers</button>
+          </form>
+          <div class="stats" aria-label="Collection statistics">
+            <article><small>Papers</small><strong id="count">0</strong></article>
+            <article><small>Readable pages</small><strong id="pages">0</strong></article>
+            <article><small>Slots remaining</small><strong id="capacity">8</strong></article>
+          </div>
+          <div class="sample"><span class="eyebrow">FIRST TIME HERE?</span><h2>Explore a sample study</h2><p>Two synthetic papers with different findings, prepared for demonstration.</p><button class="quiet" id="loadDemo">Add demo papers</button><div class="sample-links"><a href="/static/sample-a.pdf" download>Sample A (PDF)</a><a href="/static/sample-b.pdf" download>Sample B (PDF)</a></div></div>
+        </aside>
+      </section>
+      <section id="summary" class="view" hidden>
+        <div class="analysis-layout"><div class="panel analysis-form"><span class="eyebrow">01 / CLOSE READING</span><h2>Extract paper intelligence</h2><p>Choose one paper to extract its research structure.</p><label for="summaryPaper">Paper</label><select id="summaryPaper"></select><button class="primary" id="runSummary">Analyze paper</button></div><aside class="annotation"><h3>What to look for</h3><p>Objectives, methodology, results, conclusions and limitations. Each extracted passage includes the physical PDF page.</p></aside></div>
+      </section>
+      <section id="compare" class="view" hidden>
+        <div class="analysis-layout"><div class="panel analysis-form"><span class="eyebrow">02 / SYNTHESIS</span><h2>Cross-paper analysis</h2><p>Select at least two papers to examine their findings together.</p><div class="selector" id="comparePapers"></div><button id="runCompare" class="primary">Compare selected papers</button></div><aside class="annotation"><h3>Interpret differences carefully</h3><p>AI mode proposes agreements and contradictions. Extractive mode returns comparison candidates and stated limitations. Different results are not necessarily contradictory.</p></aside></div>
+      </section>
+      <section id="ask" class="view" hidden>
+        <div class="analysis-layout"><div class="panel analysis-form"><span class="eyebrow">03 / INQUIRY</span><h2>Ask a research question</h2><p>Choose the papers to search, then enter your question.</p><div class="selector" id="askPapers"></div><form id="askForm"><label for="question">Your question</label><textarea id="question" maxlength="2000" required placeholder="What limitations did the authors identify?"></textarea><button class="primary">Ask papers</button></form></div><aside class="annotation"><h3>Suggested questions</h3><div class="prompts"><button type="button" class="prompt">What are the main findings?</button><button type="button" class="prompt">What limitations and future work are mentioned?</button></div><p>Extractive mode retrieves quotations; Gemini mode synthesizes the retrieved evidence.</p></aside></div>
+      </section>
+      <section id="history" class="view" hidden><div class="collection-head"><h2>Saved research</h2></div><div id="historyList" class="paperList"></div></section>
+      <section id="settings" class="view" hidden><div class="analysis-layout"><div class="panel analysis-form"><h2>Change your password</h2><form id="passwordForm"><label for="currentPassword">Current password</label><input id="currentPassword" type="password" autocomplete="current-password" required minlength="8"><label for="newPassword">New password</label><input id="newPassword" type="password" autocomplete="new-password" required minlength="8"><button class="primary">Change password</button></form><hr><h2>Delete account</h2><p>Remove all stored documents and research reports permanently.</p><form id="deleteForm"><label for="deletePassword">Confirm password</label><input id="deletePassword" type="password" autocomplete="current-password" required minlength="8"><button class="danger">Permanently delete account</button></form></div><aside class="annotation"><h3>Your data</h3><p>Uploads and saved research are private to your account. Account deletion removes all stored papers and reports.</p></aside></div></section>
+      <section id="result" hidden><div class="sectionhead"><h2>Research output</h2><div class="actions"><button id="export" class="quiet">Export Markdown</button><button id="print" class="quiet">Print / PDF</button></div></div><div id="resultBody"></div></section>
+    </div>
+  </main>
+  <dialog id="sourceDialog" aria-labelledby="sourceTitle"><div class="dialoghead"><div><span class="eyebrow">SOURCE EVIDENCE</span><h2 id="sourceTitle">Source page</h2></div><button id="closeSource" class="quiet">Close</button></div><div id="sourceQuote" class="quote"></div><pre id="sourceText"></pre><a id="sourcePdf" class="quiet" download>Download original PDF</a></dialog>
+  <div id="toast" role="alert" aria-live="assertive" hidden></div>
+  <footer><span>ScholarLens / Research intelligence</span><span>Check the original papers before citing.</span></footer>
+</body>
+</html>

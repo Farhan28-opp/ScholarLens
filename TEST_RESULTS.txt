@@ -1,0 +1,15 @@
+ScholarLens AI / TP01 — verification record
+
+PASS: 7 automated pytest scenarios (real PDF files, summary extraction, cross-paper comparison, retrieval, physical page citation validation, account history, account deletion, account isolation, CSRF and origin protection, invalid PDF handling, no evidence and page bounds, mocked AI citation filtering and consent, provider error handling, frontend static assets and security headers).
+PASS: Python compilation and JavaScript syntax validation.
+PASS: real Uvicorn HTTPS server workflow with a generated test CA, certificate verification enabled (no TLS bypass); registration, multi-PDF upload, summary, comparison, cited retrieval, history, account deletion.
+BLOCKED: Playwright Chromium browser navigation failed with ERR_BLOCKED_BY_ADMINISTRATOR. Browser suite provided for local/GitHub execution.
+NOT RUN: live Gemini API (no user-provided API key); AI tests use mocked responses.
+NOT RUN: Docker build or hosted deployment (Docker command and hosting account access unavailable).
+CI workflows are included but have not been executed on GitHub.
+
+Editorial edition update:
+PASS (rerun): all 7 original backend tests, JavaScript syntax check.
+PASS: offline Chromium rendering and frontend interaction test using mocked fetch responses captured from the real backend: registration screen, document selection, paper analysis, comparison, question prompts, cited results, citation dialog, Markdown export, history, all six workspace views at widths 320, 390, 768, 1024 and 1440 px without horizontal page overflow. No uncaught JavaScript errors. Screenshots from this test use synthetic demo papers and a test account.
+PASS: app.py and research.py match the original version byte-for-byte.
+Live browser networking, real Gemini and cloud Docker deployment have not been verified in this update. The offline Chromium test is not a live browser-to-server test.
